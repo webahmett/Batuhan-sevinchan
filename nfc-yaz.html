@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d"><meta name="robots" content="noindex,nofollow">
+<title>Batuhan NFC Etiket Yazıcı</title>
+<style>
+:root{color-scheme:dark;--bg:#09090d;--lime:#c7ff3d;--muted:#a6a6b3}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 0%,#33351b,transparent 48%),var(--bg);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#fff}
+main{width:min(100%,470px);padding:28px;border:1px solid #ffffff20;border-radius:26px;background:#15151ddd;box-shadow:0 24px 70px #0009}
+.brand{color:var(--lime);font-size:11px;font-weight:800;letter-spacing:.2em}h1{font-size:29px;line-height:1.1;margin:13px 0}p{color:var(--muted);line-height:1.65;font-size:14px}
+.url{padding:14px;border-radius:12px;background:#ffffff0b;border:1px solid #ffffff1c;overflow-wrap:anywhere;color:#e8ffc0;font-size:13px}
+button{width:100%;padding:17px;border:0;border-radius:14px;background:var(--lime);color:#10110b;font-size:16px;font-weight:850;margin-top:17px}
+button:disabled{opacity:.5}#status{min-height:48px;margin-top:15px;padding:12px;border-radius:12px;background:#ffffff0b;color:#ddd;font-size:13px;line-height:1.5}
+.note{font-size:12px;border-left:3px solid var(--lime);padding-left:12px;margin-top:20px}
+</style></head>
+<body><main>
+<div class="brand">B_SEVINCHAN • NFC SETUP</div>
+<h1>NFC etiketini hazırla</h1>
+<p>Bu sayfa, NFC Tools kullanmadan bağlantıyı boş NFC etiketine yazar. Android telefonda Chrome ile açıp NFC'yi etkinleştir.</p>
+<div class="url">https://webahmett.github.io/Batuhan-sevinchan/</div>
+<button id="write">NFC ETİKETİNE YAZ</button>
+<div id="status" role="status" aria-live="polite">Hazır. Yazma işlemini başlatınca etiketi telefonunun arkasına yaklaştır.</div>
+<p class="note">Bu yazıcı Android + NFC destekli Chrome ve HTTPS gerektirir. iPhone Safari Web NFC ile etiket yazamaz. Etiket bir kez yazıldıktan sonra Batuhan'ın iPhone'u ek uygulama kurmadan etiketi okutabilir.</p>
+</main>
+<script>
+const button=document.getElementById('write'),status=document.getElementById('status');
+button.addEventListener('click',async()=>{
+ if(!('NDEFReader' in window)){status.textContent='Bu tarayıcı Web NFC desteklemiyor. Android telefonda Google Chrome kullan, NFC’yi aç ve bu sayfayı HTTPS üzerinden yeniden aç.';return;}
+ if(!window.isSecureContext){status.textContent='Güvenli HTTPS bağlantısı gerekli.';return;}
+ try{
+  button.disabled=true;status.textContent='NFC etiketi bekleniyor… Telefonunu etikete yaklaştır.';
+  const ndef=new NDEFReader();await ndef.write({records:[{recordType:'url',data:'https://webahmett.github.io/Batuhan-sevinchan/'}]});
+  status.textContent='Başarılı! Batuhan’ın site bağlantısı NFC etiketine yazıldı. Şimdi etiketi iPhone ile okutabilirsin.';
+ }catch(error){status.textContent=error.name==='NotAllowedError'?'NFC izni verilmedi veya NFC kapalı. Telefon ayarlarından NFC’yi açıp yeniden dene.':error.name==='NotSupportedError'?'Bu etiket yazmayı desteklemiyor veya uyumlu değil.':'Yazma tamamlanamadı: '+error.message;}
+ finally{button.disabled=false;}
+});
+</script></body></html>
