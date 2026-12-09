@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "B_sevinchan Dijital Kartvizit",
+  "short_name": "B_sevinchan",
+  "description": "B_sevinchan Instagram dijital kartviziti",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#09090d",
+  "theme_color": "#09090d",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
