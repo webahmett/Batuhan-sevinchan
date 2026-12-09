@@ -1,13 +1,13 @@
 {
   "id": "./",
-  "name": "B_sevinchan Dijital Kartvizit",
-  "short_name": "B_sevinchan",
-  "description": "B_sevinchan Instagram dijital kartviziti",
+  "name": "Batuhan Sevinchan Dijital Kartvizit",
+  "short_name": "Batuhan",
+  "description": "Batuhan Sevinchan dijital kartviziti",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#09090d",
-  "theme_color": "#09090d",
+  "background_color": "#080d18",
+  "theme_color": "#080d18",
   "icons": [
     {
       "src": "icons/icon.svg",
